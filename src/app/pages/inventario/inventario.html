@@ -1,0 +1,209 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Inventario de medicamentos</h1>
+      <p class="page-subtitle">
+        Control de existencias, niveles mínimos y fechas de vencimiento.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="mostrarFormulario = !mostrarFormulario"
+    >
+      <i class="bi bi-plus-lg me-2"></i>
+      Nuevo medicamento
+    </button>
+  </div>
+
+  <div class="stats-grid">
+    <article class="stat-card">
+      <i class="bi bi-capsule-pill"></i>
+      <div>
+        <span>Medicamentos</span>
+        <strong>{{ medicamentos.length }}</strong>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <i class="bi bi-box-seam"></i>
+      <div>
+        <span>Unidades disponibles</span>
+        <strong>{{ totalUnidades }}</strong>
+      </div>
+    </article>
+
+    <article class="stat-card warning">
+      <i class="bi bi-exclamation-triangle"></i>
+      <div>
+        <span>Productos con bajo stock</span>
+        <strong>{{ productosBajoStock }}</strong>
+      </div>
+    </article>
+  </div>
+
+  @if (mostrarFormulario) {
+    <section class="content-card medicine-form">
+      <h3>Registrar medicamento</h3>
+
+      <div class="form-grid">
+        <div>
+          <label class="form-label">Nombre *</label>
+          <input
+            class="form-control"
+            [(ngModel)]="nuevoMedicamento.nombre"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Presentación *</label>
+          <input
+            class="form-control"
+            [(ngModel)]="nuevoMedicamento.presentacion"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Laboratorio</label>
+          <input
+            class="form-control"
+            [(ngModel)]="nuevoMedicamento.laboratorio"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Stock actual</label>
+          <input
+            type="number"
+            class="form-control"
+            [(ngModel)]="nuevoMedicamento.stock"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Stock mínimo</label>
+          <input
+            type="number"
+            class="form-control"
+            [(ngModel)]="nuevoMedicamento.stockMinimo"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Fecha de vencimiento</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="nuevoMedicamento.vencimiento"
+          />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="mostrarFormulario = false"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="guardarMedicamento()"
+        >
+          Guardar
+        </button>
+      </div>
+    </section>
+  }
+
+  <section class="content-card">
+    <div class="toolbar">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+
+        <input
+          class="form-control"
+          placeholder="Buscar medicamento..."
+          [(ngModel)]="busqueda"
+        />
+      </div>
+
+      <select class="form-select stock-filter" [(ngModel)]="filtroStock">
+        <option>Todos</option>
+        <option value="Disponible">Stock disponible</option>
+        <option value="Bajo">Bajo stock</option>
+      </select>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Medicamento</th>
+            <th>Laboratorio</th>
+            <th>Stock</th>
+            <th>Nivel</th>
+            <th>Vencimiento</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (medicamento of medicamentosFiltrados; track medicamento.id) {
+            <tr>
+              <td>
+                <strong>{{ medicamento.nombre }}</strong>
+                <small>{{ medicamento.presentacion }}</small>
+              </td>
+
+              <td>{{ medicamento.laboratorio }}</td>
+
+              <td>
+                <strong>{{ medicamento.stock }}</strong>
+                unidades
+              </td>
+
+              <td>
+                @if (medicamento.stock <= medicamento.stockMinimo) {
+                  <span class="stock-badge low">
+                    Bajo stock
+                  </span>
+                } @else {
+                  <span class="stock-badge available">
+                    Disponible
+                  </span>
+                }
+              </td>
+
+              <td>{{ medicamento.vencimiento }}</td>
+
+              <td>
+                <div class="action-buttons">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-success"
+                    title="Agregar 10 unidades"
+                    (click)="aumentarStock(medicamento)"
+                  >
+                    <i class="bi bi-plus-lg"></i>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-secondary"
+                  >
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,205 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Recetas médicas</h1>
+      <p class="page-subtitle">
+        Emisión y consulta de prescripciones médicas.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="mostrarFormulario = !mostrarFormulario"
+    >
+      <i class="bi bi-file-earmark-plus me-2"></i>
+      Nueva receta
+    </button>
+  </div>
+
+  @if (mensaje) {
+    <div
+      class="alert"
+      [class.alert-success]="mensaje.includes('correctamente')"
+      [class.alert-danger]="!mensaje.includes('correctamente')"
+    >
+      {{ mensaje }}
+    </div>
+  }
+
+  @if (mostrarFormulario) {
+    <section class="content-card prescription-form">
+      <div class="section-header">
+        <h3>Nueva prescripción</h3>
+
+        <button
+          type="button"
+          class="close-button"
+          (click)="mostrarFormulario = false"
+        >
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label class="form-label">Paciente *</label>
+          <select class="form-select" [(ngModel)]="nuevaReceta.paciente">
+            <option value="">Seleccione...</option>
+            <option>Juan Pérez</option>
+            <option>María López</option>
+            <option>Carlos Mora</option>
+            <option>Ana Torres</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="form-label">Diagnóstico *</label>
+          <input
+            class="form-control"
+            [(ngModel)]="nuevaReceta.diagnostico"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Medicamento *</label>
+          <input
+            class="form-control"
+            [(ngModel)]="nuevaReceta.medicamento"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Dosis</label>
+          <input
+            class="form-control"
+            placeholder="Ejemplo: 500 mg"
+            [(ngModel)]="nuevaReceta.dosis"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Frecuencia</label>
+          <input
+            class="form-control"
+            placeholder="Cada 8 horas"
+            [(ngModel)]="nuevaReceta.frecuencia"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Duración</label>
+          <input
+            class="form-control"
+            placeholder="5 días"
+            [(ngModel)]="nuevaReceta.duracion"
+          />
+        </div>
+
+        <div class="full-column">
+          <label class="form-label">Indicaciones</label>
+          <textarea
+            rows="3"
+            class="form-control"
+            [(ngModel)]="nuevaReceta.indicaciones"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="mostrarFormulario = false"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="guardarReceta()"
+        >
+          Guardar receta
+        </button>
+      </div>
+    </section>
+  }
+
+  <section class="content-card">
+    <div class="toolbar">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Buscar por paciente o diagnóstico..."
+          [(ngModel)]="busqueda"
+        />
+      </div>
+
+      <span>{{ recetasFiltradas.length }} recetas</span>
+    </div>
+
+    <div class="prescription-list">
+      @for (receta of recetasFiltradas; track receta.id) {
+        <article class="prescription-card">
+          <div class="prescription-icon">
+            <i class="bi bi-file-medical-fill"></i>
+          </div>
+
+          <div class="prescription-content">
+            <div class="prescription-header">
+              <div>
+                <h3>{{ receta.paciente }}</h3>
+                <span>{{ receta.fecha }} · {{ receta.medico }}</span>
+              </div>
+
+              <span
+                class="status-badge"
+                [class.status-confirmada]="receta.estado === 'Entregada'"
+                [class.status-pendiente]="receta.estado === 'Emitida'"
+              >
+                {{ receta.estado }}
+              </span>
+            </div>
+
+            <p>
+              <strong>Diagnóstico:</strong>
+              {{ receta.diagnostico }}
+            </p>
+
+            <div class="medicine-list">
+              @for (medicamento of receta.medicamentos; track medicamento) {
+                <span>
+                  <i class="bi bi-capsule"></i>
+                  {{ medicamento }}
+                </span>
+              }
+            </div>
+          </div>
+
+          <div class="prescription-actions">
+            <button type="button" class="btn btn-sm btn-outline-primary">
+              <i class="bi bi-eye"></i>
+            </button>
+
+            <button type="button" class="btn btn-sm btn-outline-secondary">
+              <i class="bi bi-printer"></i>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-success"
+              [disabled]="receta.estado === 'Entregada'"
+              (click)="marcarEntregada(receta)"
+            >
+              <i class="bi bi-check-lg"></i>
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+</div>

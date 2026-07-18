@@ -1,0 +1,123 @@
+<div class="login-page">
+  <section class="login-information">
+    <div class="information-content">
+      <div class="clinic-logo">
+        <i class="bi bi-heart-pulse-fill"></i>
+      </div>
+
+      <h1>Consultorio Médico<br />San Gabriel</h1>
+
+      <p>
+        Plataforma integral para la gestión de pacientes, citas médicas,
+        historias clínicas y recetas.
+      </p>
+
+      <div class="benefit">
+        <i class="bi bi-shield-check"></i>
+        <span>Información clínica segura</span>
+      </div>
+
+      <div class="benefit">
+        <i class="bi bi-clock-history"></i>
+        <span>Atención rápida y organizada</span>
+      </div>
+
+      <div class="benefit">
+        <i class="bi bi-file-earmark-medical"></i>
+        <span>Historias clínicas digitalizadas</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="login-form-section">
+    <div class="login-card">
+      <div class="mobile-logo">
+        <i class="bi bi-heart-pulse-fill"></i>
+      </div>
+
+      <h2>Iniciar sesión</h2>
+      <p class="login-subtitle">
+        Ingrese sus credenciales para continuar.
+      </p>
+
+      @if (error) {
+        <div class="alert alert-danger py-2">
+          {{ error }}
+        </div>
+      }
+
+      <div class="mb-3">
+        <label for="usuario" class="form-label">Usuario</label>
+
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-person"></i>
+          </span>
+
+          <input
+            id="usuario"
+            type="text"
+            class="form-control"
+            placeholder="Ingrese su usuario"
+            [(ngModel)]="usuario"
+          />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="contrasena" class="form-label">Contraseña</label>
+
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-lock"></i>
+          </span>
+
+          <input
+            id="contrasena"
+            [type]="mostrarContrasena ? 'text' : 'password'"
+            class="form-control"
+            placeholder="Ingrese su contraseña"
+            [(ngModel)]="contrasena"
+            (keyup.enter)="iniciarSesion()"
+          />
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="mostrarContrasena = !mostrarContrasena"
+          >
+            <i
+              class="bi"
+              [class.bi-eye]="!mostrarContrasena"
+              [class.bi-eye-slash]="mostrarContrasena"
+            ></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="login-options">
+        <label>
+          <input type="checkbox" />
+          Recordarme
+        </label>
+
+        <a href="#">¿Olvidó su contraseña?</a>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-primary w-100 py-2"
+        (click)="iniciarSesion()"
+      >
+        Iniciar sesión
+      </button>
+
+      <div class="demo-users">
+        <strong>Usuarios de prueba</strong>
+        <small>recepcion / 1234</small>
+        <small>medico / 1234</small>
+        <small>admin / admin123</small>
+      </div>
+    </div>
+  </section>
+</div>

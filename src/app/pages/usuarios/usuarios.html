@@ -1,0 +1,196 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Administración de usuarios</h1>
+      <p class="page-subtitle">
+        Gestión de cuentas, roles y permisos del sistema.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="mostrarFormulario = !mostrarFormulario"
+    >
+      <i class="bi bi-person-plus me-2"></i>
+      Nuevo usuario
+    </button>
+  </div>
+
+  @if (mensaje) {
+    <div
+      class="alert"
+      [class.alert-success]="mensaje.includes('correctamente')"
+      [class.alert-danger]="!mensaje.includes('correctamente')"
+    >
+      {{ mensaje }}
+    </div>
+  }
+
+  @if (mostrarFormulario) {
+    <section class="content-card user-form">
+      <h3>Crear cuenta de usuario</h3>
+
+      <div class="form-grid">
+        <div>
+          <label class="form-label">Nombre completo *</label>
+          <input
+            class="form-control"
+            [(ngModel)]="nuevoUsuario.nombre"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Correo electrónico</label>
+          <input
+            type="email"
+            class="form-control"
+            [(ngModel)]="nuevoUsuario.correo"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Nombre de usuario *</label>
+          <input
+            class="form-control"
+            [(ngModel)]="nuevoUsuario.usuario"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Contraseña *</label>
+          <input
+            type="password"
+            class="form-control"
+            [(ngModel)]="nuevoUsuario.contrasena"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Rol *</label>
+          <select class="form-select" [(ngModel)]="nuevoUsuario.rol">
+            <option value="">Seleccione...</option>
+            <option>Administrador</option>
+            <option>Médico</option>
+            <option>Recepción</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="mostrarFormulario = false"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="guardarUsuario()"
+        >
+          Guardar usuario
+        </button>
+      </div>
+    </section>
+  }
+
+  <section class="content-card">
+    <div class="toolbar">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+
+        <input
+          class="form-control"
+          placeholder="Buscar usuario..."
+          [(ngModel)]="busqueda"
+        />
+      </div>
+
+      <span>{{ usuariosFiltrados.length }} usuarios registrados</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Cuenta</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (usuario of usuariosFiltrados; track usuario.id) {
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <div class="user-avatar">
+                    {{ usuario.nombre.charAt(0) }}
+                  </div>
+
+                  <div>
+                    <strong>{{ usuario.nombre }}</strong>
+                    <small>{{ usuario.correo }}</small>
+                  </div>
+                </div>
+              </td>
+
+              <td>{{ usuario.usuario }}</td>
+
+              <td>
+                <span
+                  class="role-badge"
+                  [class.admin]="usuario.rol === 'Administrador'"
+                  [class.doctor]="usuario.rol === 'Médico'"
+                  [class.reception]="usuario.rol === 'Recepción'"
+                >
+                  {{ usuario.rol }}
+                </span>
+              </td>
+
+              <td>
+                <span
+                  class="state-badge"
+                  [class.active]="usuario.estado === 'Activo'"
+                  [class.inactive]="usuario.estado === 'Inactivo'"
+                >
+                  {{ usuario.estado }}
+                </span>
+              </td>
+
+              <td>
+                <div class="action-buttons">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-secondary"
+                  >
+                    <i class="bi bi-pencil"></i>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn btn-sm"
+                    [class.btn-outline-danger]="usuario.estado === 'Activo'"
+                    [class.btn-outline-success]="usuario.estado === 'Inactivo'"
+                    (click)="cambiarEstado(usuario)"
+                  >
+                    <i
+                      class="bi"
+                      [class.bi-person-x]="usuario.estado === 'Activo'"
+                      [class.bi-person-check]="usuario.estado === 'Inactivo'"
+                    ></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

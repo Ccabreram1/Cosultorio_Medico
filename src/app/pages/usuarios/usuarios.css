@@ -1,0 +1,132 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.user-form {
+  margin-bottom: 22px;
+}
+
+.user-form h3 {
+  color: #123b6d;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  position: relative;
+  width: min(430px, 100%);
+}
+
+.search-box i {
+  position: absolute;
+  top: 11px;
+  left: 14px;
+  color: #6b7280;
+}
+
+.search-box input {
+  padding-left: 40px;
+}
+
+.toolbar > span {
+  color: #6b7280;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.user-avatar {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #123b6d;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.user-cell > div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-cell small {
+  color: #6b7280;
+}
+
+.role-badge,
+.state-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.role-badge.admin {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.role-badge.doctor {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.role-badge.reception {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.state-badge.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.state-badge.inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+@media (max-width: 650px) {
+  .page-header,
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

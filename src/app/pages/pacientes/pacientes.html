@@ -1,0 +1,97 @@
+<div class="page-container">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Pacientes</h1>
+            <p class="page-subtitle">
+                Registro y administración de pacientes del consultorio.
+            </p>
+        </div>
+
+        <a routerLink="/pacientes/nuevo" class="btn btn-primary">
+            <i class="bi bi-person-plus-fill me-2"></i>
+            Nuevo paciente
+        </a>
+    </div>
+
+    <section class="content-card">
+        <div class="toolbar">
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+
+                <input type="search" class="form-control" placeholder="Buscar por nombre o cédula..."
+                    [(ngModel)]="busqueda" />
+            </div>
+
+            <span class="results">
+                {{ pacientesFiltrados.length }} pacientes encontrados
+            </span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Paciente</th>
+                        <th>Cédula</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (paciente of pacientesFiltrados; track paciente.id) {
+                    <tr>
+                        <td>{{ paciente.id }}</td>
+
+                        <td>
+                            <div class="patient-info">
+                                <div class="patient-avatar">
+                                    {{ paciente.nombres.charAt(0) }}{{ paciente.apellidos.charAt(0) }}
+                                </div>
+
+                                <div>
+                                    <strong>
+                                        {{ paciente.nombres }} {{ paciente.apellidos }}
+                                    </strong>
+                                    <small>Nacimiento: {{ paciente.fechaNacimiento }}</small>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>{{ paciente.cedula }}</td>
+                        <td>{{ paciente.telefono }}</td>
+                        <td>{{ paciente.correo }}</td>
+
+                        <td>
+                            <div class="action-buttons">
+                                <a [routerLink]="['/historia-clinica', paciente.id]"
+                                    class="btn btn-sm btn-outline-primary" title="Historia clínica">
+                                    <i class="bi bi-clipboard2-pulse"></i>
+                                </a>
+
+                                <a [routerLink]="['/pacientes/editar', paciente.id]"
+                                    class="btn btn-sm btn-outline-secondary" title="Editar">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+
+                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                    (click)="eliminarPaciente(paciente)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            No se encontraron pacientes.
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,156 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.filters-card {
+  margin-bottom: 22px;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 2fr) 1fr 1fr auto;
+  align-items: end;
+  gap: 16px;
+}
+
+.search-input {
+  position: relative;
+}
+
+.search-input i {
+  position: absolute;
+  top: 11px;
+  left: 14px;
+  color: #6b7280;
+}
+
+.search-input input {
+  padding-left: 40px;
+}
+
+.filter-action {
+  display: flex;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.table-header h3 {
+  color: #123b6d;
+  font-size: 18px;
+  margin: 0;
+}
+
+.table-header p {
+  color: #6b7280;
+  margin: 3px 0 0;
+}
+
+.date-cell,
+.patient-cell > div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.date-cell span,
+.patient-cell small {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.patient-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.patient-avatar {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #123b6d;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-confirmada {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-atendida {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-cancelada {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.empty-state {
+  padding: 45px 20px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.empty-state i {
+  font-size: 42px;
+  color: #9ca3af;
+}
+
+.empty-state h4 {
+  color: #374151;
+  margin: 12px 0 4px;
+}
+
+@media (max-width: 950px) {
+  .filters-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filter-action .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-header,
+  .filters-grid {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .page-header .btn {
+    width: 100%;
+  }
+}

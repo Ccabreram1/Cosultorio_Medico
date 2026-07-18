@@ -1,0 +1,78 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  position: relative;
+  width: min(430px, 100%);
+}
+
+.search-box i {
+  position: absolute;
+  left: 14px;
+  top: 11px;
+  color: #6b7280;
+}
+
+.search-box input {
+  padding-left: 40px;
+}
+
+.results {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.patient-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.patient-avatar {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #123b6d;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.patient-info div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.patient-info small {
+  color: #6b7280;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+@media (max-width: 700px) {
+  .page-header,
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .page-header .btn {
+    width: 100%;
+  }
+}

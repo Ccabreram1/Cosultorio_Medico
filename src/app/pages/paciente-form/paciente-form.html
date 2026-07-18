@@ -1,0 +1,98 @@
+<div class="page-container">
+    <div>
+        <h1 class="page-title">
+            {{ esEdicion ? 'Editar paciente' : 'Registrar paciente' }}
+        </h1>
+
+        <p class="page-subtitle">
+            Complete la información personal y de contacto del paciente.
+        </p>
+    </div>
+
+    <section class="content-card form-card">
+        @if (mensaje) {
+        <div class="alert" [class.alert-success]="!mensaje.includes('Complete')"
+            [class.alert-danger]="mensaje.includes('Complete')">
+            {{ mensaje }}
+        </div>
+        }
+
+        <h3>Información personal</h3>
+
+        <div class="form-grid">
+            <div>
+                <label class="form-label">Cédula *</label>
+                <input type="text" maxlength="10" class="form-control" [(ngModel)]="paciente.cedula" />
+            </div>
+
+            <div>
+                <label class="form-label">Nombres *</label>
+                <input type="text" class="form-control" [(ngModel)]="paciente.nombres" />
+            </div>
+
+            <div>
+                <label class="form-label">Apellidos *</label>
+                <input type="text" class="form-control" [(ngModel)]="paciente.apellidos" />
+            </div>
+
+            <div>
+                <label class="form-label">Fecha de nacimiento</label>
+                <input type="date" class="form-control" [(ngModel)]="paciente.fechaNacimiento" />
+            </div>
+
+            <div>
+                <label class="form-label">Sexo</label>
+                <select class="form-select" [(ngModel)]="paciente.sexo">
+                    <option value="">Seleccione...</option>
+                    <option>Masculino</option>
+                    <option>Femenino</option>
+                    <option>Otro</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="form-label">Teléfono *</label>
+                <input type="text" maxlength="10" class="form-control" [(ngModel)]="paciente.telefono" />
+            </div>
+
+            <div>
+                <label class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" [(ngModel)]="paciente.correo" />
+            </div>
+
+            <div class="full-column">
+                <label class="form-label">Dirección</label>
+                <input type="text" class="form-control" [(ngModel)]="paciente.direccion" />
+            </div>
+        </div>
+
+        <hr />
+
+        <h3>Contacto de emergencia</h3>
+
+        <div class="form-grid">
+            <div>
+                <label class="form-label">Nombre del contacto</label>
+                <input type="text" class="form-control" [(ngModel)]="paciente.contactoEmergencia" />
+            </div>
+
+            <div>
+                <label class="form-label">Teléfono del contacto</label>
+                <input type="tel" maxlength="10" class="form-control" [(ngModel)]="paciente.telefonoEmergencia" (input)="validarTelefonoEmergencia()" />
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-outline-secondary" (click)="router.navigate(['/pacientes'])">
+            Cancelar
+        </button>
+        <button type="button" class="btn btn-primary" (click)="guardarPaciente()">
+            <i class="bi bi-floppy me-2"></i>
+
+            @if (esEdicion) {
+            Actualizar paciente
+            } @else {
+            Guardar paciente
+            }
+        </button>
+    </section>
+</div>

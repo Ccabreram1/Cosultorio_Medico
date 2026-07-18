@@ -1,0 +1,175 @@
+<div class="page-container">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Gestión de citas</h1>
+
+            <p class="page-subtitle">
+                Consulte, filtre y administre las citas médicas.
+            </p>
+        </div>
+
+        <a routerLink="/citas/nueva" class="btn btn-primary">
+            <i class="bi bi-calendar-plus me-2"></i>
+            Nueva cita
+        </a>
+    </div>
+
+    <section class="content-card filters-card">
+        <div class="filters-grid">
+            <div class="search-box">
+                <label class="form-label">Buscar</label>
+
+                <div class="search-input">
+                    <i class="bi bi-search"></i>
+
+                    <input type="search" class="form-control" placeholder="Nombre, cédula o motivo..."
+                        [(ngModel)]="busqueda" />
+                </div>
+            </div>
+
+            <div>
+                <label class="form-label">Estado</label>
+
+                <select class="form-select" [(ngModel)]="filtroEstado">
+                    <option value="Todos">Todos</option>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Confirmada">Confirmada</option>
+                    <option value="Atendida">Atendida</option>
+                    <option value="Cancelada">Cancelada</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="form-label">Fecha</label>
+
+                <input type="date" class="form-control" [(ngModel)]="filtroFecha" />
+            </div>
+
+            <div class="filter-action">
+                <button type="button" class="btn btn-outline-secondary" (click)="limpiarFiltros()">
+                    <i class="bi bi-arrow-counterclockwise me-2"></i>
+                    Limpiar
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <div class="table-header">
+            <div>
+                <h3>Listado de citas</h3>
+
+                <p>
+                    {{ citasFiltradas.length }}
+                    {{ citasFiltradas.length === 1 ? 'cita encontrada' : 'citas encontradas' }}
+                </p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Fecha y hora</th>
+                        <th>Paciente</th>
+                        <th>Motivo</th>
+                        <th>Médico</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (cita of citasFiltradas; track cita.id) {
+                    <tr>
+                        <td>
+                            <div class="date-cell">
+                                <strong>{{ cita.fecha }}</strong>
+                                <span>{{ cita.hora }}</span>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="patient-cell">
+                                <div class="patient-avatar">
+                                    {{ cita.pacienteNombre.charAt(0) }}
+                                </div>
+
+                                <div>
+                                    <strong>{{ cita.pacienteNombre }}</strong>
+                                    <small>{{ cita.pacienteCedula }}</small>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>{{ cita.motivo }}</td>
+
+                        <td>{{ cita.medico }}</td>
+
+                        <td>
+                            <span class="status-badge" [class.status-pendiente]="cita.estado === 'Pendiente'"
+                                [class.status-confirmada]="cita.estado === 'Confirmada'"
+                                [class.status-atendida]="cita.estado === 'Atendida'"
+                                [class.status-cancelada]="cita.estado === 'Cancelada'">
+                                {{ cita.estado }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+                                <a [routerLink]="['/citas/editar', cita.id]" class="btn btn-sm btn-outline-secondary"
+                                    title="Editar cita">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+
+                                @if (
+                                cita.estado !== 'Atendida' &&
+                                cita.estado !== 'Cancelada'
+                                ) {
+                                <button type="button" class="btn btn-sm btn-outline-success" title="Confirmar cita"
+                                    (click)="cambiarEstado(cita, 'Confirmada')">
+                                    <i class="bi bi-check-lg"></i>
+                                </button>
+                                }
+
+                                @if (cita.estado === 'Confirmada') {
+                                <a [routerLink]="['/atencion-medica', cita.id]" class="btn btn-sm btn-primary"
+                                    title="Iniciar atención">
+                                    <i class="bi bi-stethoscope me-1"></i>
+                                    Atender
+                                </a>
+                                }
+
+                                @if (
+                                cita.estado !== 'Atendida' &&
+                                cita.estado !== 'Cancelada'
+                                ) {
+                                <button type="button" class="btn btn-sm btn-outline-warning" title="Cancelar cita"
+                                    (click)="cambiarEstado(cita, 'Cancelada')">
+                                    <i class="bi bi-calendar-x"></i>
+                                </button>
+                                }
+
+                                <button type="button" class="btn btn-sm btn-outline-danger" title="Eliminar cita"
+                                    (click)="eliminarCita(cita)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <i class="bi bi-calendar2-x"></i>
+                                <h4>No se encontraron citas</h4>
+                                <p>Modifique los filtros o registre una cita nueva.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>

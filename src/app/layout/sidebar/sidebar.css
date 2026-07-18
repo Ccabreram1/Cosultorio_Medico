@@ -1,0 +1,133 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  background: linear-gradient(180deg, #123b6d, #0b2749);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.brand {
+  min-height: 90px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: white;
+  color: #123b6d;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-text strong {
+  font-size: 18px;
+}
+
+.brand-text small {
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.nav-menu {
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+}
+
+.nav-menu a,
+.sidebar-footer a {
+  color: #dbeafe;
+  text-decoration: none;
+  min-height: 45px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  transition: 0.2s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active,
+.sidebar-footer a:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.nav-menu i,
+.sidebar-footer i {
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 76px;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 15px;
+  }
+
+  .brand-text,
+  .nav-menu span,
+  .sidebar-footer span {
+    display: none;
+  }
+
+  .nav-menu a,
+  .sidebar-footer a {
+    justify-content: center;
+  }
+  
+  .logout-button {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #dbeafe;
+  min-height: 45px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.logout-button i {
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
+}
+}

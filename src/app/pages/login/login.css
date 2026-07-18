@@ -1,0 +1,130 @@
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  background: white;
+}
+
+.login-information {
+  background:
+    linear-gradient(rgba(11, 39, 73, 0.94), rgba(18, 59, 109, 0.92)),
+    radial-gradient(circle at top right, #2583c5, #0b2749);
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 70px;
+}
+
+.information-content {
+  max-width: 520px;
+  margin: auto;
+}
+
+.clinic-logo,
+.mobile-logo {
+  width: 75px;
+  height: 75px;
+  border-radius: 18px;
+  background: white;
+  color: #123b6d;
+  display: grid;
+  place-items: center;
+  font-size: 39px;
+  margin-bottom: 25px;
+}
+
+.information-content h1 {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 22px;
+}
+
+.information-content > p {
+  color: #dbeafe;
+  font-size: 18px;
+  margin-bottom: 35px;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 17px 0;
+  color: #eff6ff;
+}
+
+.benefit i {
+  font-size: 22px;
+}
+
+.login-form-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  background: #f8fafc;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  border-radius: 18px;
+  padding: 38px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.1);
+}
+
+.login-card h2 {
+  color: #123b6d;
+  font-weight: 700;
+}
+
+.login-subtitle {
+  color: #6b7280;
+  margin-bottom: 28px;
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.login-options a {
+  color: #123b6d;
+  text-decoration: none;
+}
+
+.demo-users {
+  margin-top: 24px;
+  padding: 14px;
+  background: #eef4fb;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  color: #374151;
+}
+
+.mobile-logo {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-information {
+    display: none;
+  }
+
+  .mobile-logo {
+    display: grid;
+    margin: 0 auto 20px;
+    background: #123b6d;
+    color: white;
+  }
+}

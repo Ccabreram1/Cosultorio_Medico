@@ -1,0 +1,151 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Reportes</h1>
+      <p class="page-subtitle">
+        Indicadores y estadísticas de atención del consultorio.
+      </p>
+    </div>
+
+    <button type="button" class="btn btn-outline-primary">
+      <i class="bi bi-download me-2"></i>
+      Exportar reporte
+    </button>
+  </div>
+
+  <section class="content-card filters">
+    <div>
+      <label class="form-label">Fecha inicial</label>
+      <input
+        type="date"
+        class="form-control"
+        [(ngModel)]="fechaInicio"
+      />
+    </div>
+
+    <div>
+      <label class="form-label">Fecha final</label>
+      <input
+        type="date"
+        class="form-control"
+        [(ngModel)]="fechaFin"
+      />
+    </div>
+
+    <button type="button" class="btn btn-primary">
+      <i class="bi bi-funnel me-2"></i>
+      Aplicar filtros
+    </button>
+  </section>
+
+  <div class="indicator-grid">
+    @for (indicador of indicadores; track indicador.titulo) {
+      <article class="indicator-card">
+        <div class="indicator-icon">
+          <i class="bi" [class]="indicador.icono"></i>
+        </div>
+
+        <div>
+          <span>{{ indicador.titulo }}</span>
+          <strong>{{ indicador.valor }}</strong>
+          <small>{{ indicador.variacion }} respecto al mes anterior</small>
+        </div>
+      </article>
+    }
+  </div>
+
+  <div class="reports-grid">
+    <section class="content-card">
+      <div class="section-header">
+        <div>
+          <h3>Consultas por mes</h3>
+          <p>Comparación de la actividad de los últimos seis meses.</p>
+        </div>
+      </div>
+
+      <div class="chart">
+        @for (item of actividadMensual; track item.mes) {
+          <div class="chart-column">
+            <span>{{ item.consultas }}</span>
+
+            <div class="bar-container">
+              <div
+                class="chart-bar"
+                [style.height.%]="alturaBarra(item.consultas)"
+              ></div>
+            </div>
+
+            <strong>{{ item.mes }}</strong>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="content-card">
+      <div class="section-header">
+        <div>
+          <h3>Motivos frecuentes</h3>
+          <p>Principales motivos de consulta registrados.</p>
+        </div>
+      </div>
+
+      <div class="reason-list">
+        @for (motivo of motivos; track motivo.nombre) {
+          <div class="reason-item">
+            <div>
+              <span>{{ motivo.nombre }}</span>
+              <strong>{{ motivo.cantidad }}</strong>
+            </div>
+
+            <div class="progress">
+              <div
+                class="progress-bar"
+                [style.width.%]="motivo.porcentaje"
+              ></div>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+
+  <section class="content-card summary-table">
+    <h3>Resumen del periodo</h3>
+
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th>Resultado</th>
+            <th>Promedio diario</th>
+            <th>Variación</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Consultas médicas</td>
+            <td>86</td>
+            <td>3.9</td>
+            <td class="positive">+12%</td>
+          </tr>
+
+          <tr>
+            <td>Pacientes nuevos</td>
+            <td>21</td>
+            <td>0.9</td>
+            <td class="positive">+8%</td>
+          </tr>
+
+          <tr>
+            <td>Citas canceladas</td>
+            <td>9</td>
+            <td>0.4</td>
+            <td class="negative">-3%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

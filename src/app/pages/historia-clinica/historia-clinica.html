@@ -1,0 +1,357 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Historia clínica</h1>
+
+      <p class="page-subtitle">
+        Consulte los antecedentes y las atenciones médicas
+        registradas.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      (click)="router.navigate(['/pacientes'])"
+    >
+      <i class="bi bi-arrow-left me-2"></i>
+      Volver a pacientes
+    </button>
+  </div>
+
+  @if (mensaje) {
+    <div class="alert alert-danger">
+      {{ mensaje }}
+    </div>
+  }
+
+  @if (paciente) {
+    <section class="content-card patient-profile">
+      <div class="profile-avatar">
+        {{ paciente.nombres.charAt(0) }}
+        {{ paciente.apellidos.charAt(0) }}
+      </div>
+
+      <div class="profile-title">
+        <h2>
+          {{ paciente.nombres }} {{ paciente.apellidos }}
+        </h2>
+
+        <p>{{ paciente.cedula }}</p>
+      </div>
+
+      <div class="profile-item">
+        <span>Fecha de nacimiento</span>
+        <strong>{{ paciente.fechaNacimiento }}</strong>
+      </div>
+
+      <div class="profile-item">
+        <span>Sexo</span>
+        <strong>{{ paciente.sexo || 'No registrado' }}</strong>
+      </div>
+
+      <div class="profile-item">
+        <span>Tipo de sangre</span>
+        <strong>
+          {{ paciente.tipoSangre || 'No registrado' }}
+        </strong>
+      </div>
+
+      <div class="profile-item">
+        <span>Teléfono</span>
+        <strong>{{ paciente.telefono || 'No registrado' }}</strong>
+      </div>
+    </section>
+
+    <section class="medical-alerts">
+      <article class="medical-alert allergy">
+        <i class="bi bi-exclamation-triangle"></i>
+
+        <div>
+          <span>Alergias</span>
+          <strong>
+            {{ paciente.alergias || 'No registradas' }}
+          </strong>
+        </div>
+      </article>
+
+      <article class="medical-alert history">
+        <i class="bi bi-clipboard2-pulse"></i>
+
+        <div>
+          <span>Antecedentes</span>
+          <strong>
+            {{ paciente.antecedentes || 'No registrados' }}
+          </strong>
+        </div>
+      </article>
+
+      <article class="medical-alert emergency">
+        <i class="bi bi-telephone"></i>
+
+        <div>
+          <span>Contacto de emergencia</span>
+          <strong>
+            {{ paciente.contactoEmergencia || 'No registrado' }}
+          </strong>
+
+          <small>
+            {{ paciente.telefonoEmergencia || 'Sin teléfono' }}
+          </small>
+        </div>
+      </article>
+    </section>
+
+    <section class="content-card">
+      <div class="section-header">
+        <div>
+          <h3>Historial de consultas</h3>
+
+          <p>
+            {{ consultas.length }}
+            {{
+              consultas.length === 1
+                ? 'consulta registrada'
+                : 'consultas registradas'
+            }}
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        @for (consulta of consultas; track consulta.id) {
+          <article class="timeline-item">
+            <div class="timeline-marker">
+              <i class="bi bi-stethoscope"></i>
+            </div>
+
+            <div class="timeline-content">
+              <div class="consultation-header">
+                <div>
+                  <h4>{{ consulta.diagnostico }}</h4>
+
+                  <p>
+                    {{ consulta.fecha }} · {{ consulta.hora }}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-primary"
+                  (click)="seleccionarConsulta(consulta)"
+                >
+                  Ver detalle
+                </button>
+              </div>
+
+              <div class="consultation-information">
+                <div>
+                  <span>Médico</span>
+                  <strong>{{ consulta.medico }}</strong>
+                </div>
+
+                <div>
+                  <span>Motivo</span>
+                  <strong>{{ consulta.motivoConsulta }}</strong>
+                </div>
+
+                <div>
+                  <span>Tratamiento</span>
+                  <strong>{{ consulta.tratamiento }}</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <i class="bi bi-file-earmark-medical"></i>
+
+            <h4>No existen consultas registradas</h4>
+
+            <p>
+              Las atenciones médicas aparecerán aquí después de
+              atender una cita.
+            </p>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (consultaSeleccionada) {
+    <div class="detail-overlay" (click)="cerrarDetalle()">
+      <section
+        class="detail-modal"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="detail-header">
+          <div>
+            <h3>Detalle de consulta</h3>
+
+            <p>
+              {{ consultaSeleccionada.fecha }} ·
+              {{ consultaSeleccionada.hora }}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            (click)="cerrarDetalle()"
+          ></button>
+        </div>
+
+        <div class="detail-body">
+          <div class="detail-section">
+            <h4>Información general</h4>
+
+            <div class="detail-grid">
+              <div>
+                <span>Médico</span>
+                <strong>
+                  {{ consultaSeleccionada.medico }}
+                </strong>
+              </div>
+
+              <div>
+                <span>Motivo</span>
+                <strong>
+                  {{ consultaSeleccionada.motivoConsulta }}
+                </strong>
+              </div>
+
+              <div class="full-column">
+                <span>Síntomas</span>
+                <strong>
+                  {{ consultaSeleccionada.sintomas }}
+                </strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h4>Signos vitales</h4>
+
+            <div class="detail-grid">
+              <div>
+                <span>Peso</span>
+                <strong>
+                  {{
+                    consultaSeleccionada.signosVitales.peso !== null
+                      ? consultaSeleccionada.signosVitales.peso + ' kg'
+                      : 'No registrado'
+                  }}
+                </strong>
+              </div>
+
+              <div>
+                <span>Estatura</span>
+                <strong>
+                  {{
+                    consultaSeleccionada.signosVitales.estatura !== null
+                      ? consultaSeleccionada.signosVitales.estatura + ' cm'
+                      : 'No registrada'
+                  }}
+                </strong>
+              </div>
+
+              <div>
+                <span>IMC</span>
+                <strong>
+                  {{ calcularImc(consultaSeleccionada) }}
+                </strong>
+              </div>
+
+              <div>
+                <span>Temperatura</span>
+                <strong>
+                  {{
+                    consultaSeleccionada.signosVitales.temperatura !== null
+                      ? consultaSeleccionada.signosVitales.temperatura + ' °C'
+                      : 'No registrada'
+                  }}
+                </strong>
+              </div>
+
+              <div>
+                <span>Presión arterial</span>
+                <strong>
+                  {{
+                    consultaSeleccionada.signosVitales.presionArterial ||
+                      'No registrada'
+                  }}
+                </strong>
+              </div>
+
+              <div>
+                <span>Frecuencia cardiaca</span>
+                <strong>
+                  {{
+                    consultaSeleccionada.signosVitales
+                      .frecuenciaCardiaca !== null
+                      ? consultaSeleccionada.signosVitales
+                          .frecuenciaCardiaca + ' lpm'
+                      : 'No registrada'
+                  }}
+                </strong>
+              </div>
+
+              <div>
+                <span>Saturación de oxígeno</span>
+                <strong>
+                  {{
+                    consultaSeleccionada.signosVitales
+                      .saturacionOxigeno !== null
+                      ? consultaSeleccionada.signosVitales
+                          .saturacionOxigeno + '%'
+                      : 'No registrada'
+                  }}
+                </strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h4>Resultado médico</h4>
+
+            <div class="detail-grid">
+              <div class="full-column">
+                <span>Diagnóstico</span>
+                <strong>
+                  {{ consultaSeleccionada.diagnostico }}
+                </strong>
+              </div>
+
+              <div class="full-column">
+                <span>Tratamiento</span>
+                <strong>
+                  {{ consultaSeleccionada.tratamiento }}
+                </strong>
+              </div>
+
+              <div class="full-column">
+                <span>Observaciones</span>
+                <strong>
+                  {{
+                    consultaSeleccionada.observaciones ||
+                      'Sin observaciones'
+                  }}
+                </strong>
+              </div>
+
+              <div>
+                <span>Próxima cita</span>
+                <strong>
+                  {{
+                    consultaSeleccionada.proximaCita ||
+                      'No programada'
+                  }}
+                </strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  }
+</div>

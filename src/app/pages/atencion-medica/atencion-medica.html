@@ -1,0 +1,321 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Atención médica</h1>
+
+      <p class="page-subtitle">
+        Registre la evaluación, el diagnóstico y el tratamiento
+        del paciente.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      (click)="router.navigate(['/citas'])"
+    >
+      <i class="bi bi-arrow-left me-2"></i>
+      Volver a citas
+    </button>
+  </div>
+
+  @if (mensaje && !paciente) {
+    <div class="alert alert-danger">
+      {{ mensaje }}
+    </div>
+  }
+
+  @if (cargando) {
+    <section class="content-card loading-state">
+      <div class="spinner-border text-primary"></div>
+      <p>Cargando información de la cita...</p>
+    </section>
+  } @else if (cita && paciente) {
+    <section class="content-card patient-summary">
+      <div class="patient-avatar">
+        {{ paciente.nombres.charAt(0) }}
+        {{ paciente.apellidos.charAt(0) }}
+      </div>
+
+      <div class="patient-main">
+        <h2>
+          {{ paciente.nombres }} {{ paciente.apellidos }}
+        </h2>
+
+        <p>
+          Cédula: {{ paciente.cedula }}
+        </p>
+      </div>
+
+      <div class="patient-detail">
+        <span>Tipo de sangre</span>
+        <strong>{{ paciente.tipoSangre || 'No registrado' }}</strong>
+      </div>
+
+      <div class="patient-detail">
+        <span>Alergias</span>
+        <strong>{{ paciente.alergias || 'No registradas' }}</strong>
+      </div>
+
+      <div class="patient-detail">
+        <span>Antecedentes</span>
+        <strong>
+          {{ paciente.antecedentes || 'No registrados' }}
+        </strong>
+      </div>
+    </section>
+
+    <section class="content-card">
+      @if (mensaje) {
+        <div
+          class="alert"
+          [class.alert-success]="mensaje.includes('correctamente')"
+          [class.alert-danger]="!mensaje.includes('correctamente')"
+        >
+          {{ mensaje }}
+        </div>
+      }
+
+      @if (consultaExistente) {
+        <div class="alert alert-info">
+          Esta cita ya tiene una atención registrada. Los cambios
+          realizados actualizarán la consulta existente.
+        </div>
+      }
+
+      <div class="form-section">
+        <h3>Información de la cita</h3>
+
+        <div class="form-grid">
+          <div>
+            <label class="form-label">Fecha</label>
+
+            <input
+              type="date"
+              class="form-control"
+              [(ngModel)]="consulta.fecha"
+              readonly
+            />
+          </div>
+
+          <div>
+            <label class="form-label">Hora</label>
+
+            <input
+              type="time"
+              class="form-control"
+              [(ngModel)]="consulta.hora"
+              readonly
+            />
+          </div>
+
+          <div>
+            <label class="form-label">Médico</label>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="consulta.medico"
+              readonly
+            />
+          </div>
+
+          <div>
+            <label class="form-label">Motivo de consulta</label>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="consulta.motivoConsulta"
+            />
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="form-section">
+        <h3>Signos vitales</h3>
+
+        <div class="vitals-grid">
+          <div>
+            <label class="form-label">Peso (kg)</label>
+
+            <input
+              type="number"
+              min="0"
+              step="0.1"
+              class="form-control"
+              [(ngModel)]="signosVitales.peso"
+            />
+          </div>
+
+          <div>
+            <label class="form-label">Estatura (cm)</label>
+
+            <input
+              type="number"
+              min="0"
+              step="0.1"
+              class="form-control"
+              [(ngModel)]="signosVitales.estatura"
+            />
+          </div>
+
+          <div>
+            <label class="form-label">IMC</label>
+
+            <input
+              type="text"
+              class="form-control"
+              [value]="calcularImc()"
+              readonly
+            />
+          </div>
+
+          <div>
+            <label class="form-label">Temperatura (°C)</label>
+
+            <input
+              type="number"
+              min="30"
+              max="45"
+              step="0.1"
+              class="form-control"
+              [(ngModel)]="signosVitales.temperatura"
+            />
+          </div>
+
+          <div>
+            <label class="form-label">
+              Presión arterial
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Ejemplo: 120/80"
+              [(ngModel)]="signosVitales.presionArterial"
+            />
+          </div>
+
+          <div>
+            <label class="form-label">
+              Frecuencia cardiaca
+            </label>
+
+            <input
+              type="number"
+              min="0"
+              class="form-control"
+              placeholder="Latidos por minuto"
+              [(ngModel)]="signosVitales.frecuenciaCardiaca"
+            />
+          </div>
+
+          <div>
+            <label class="form-label">
+              Saturación de oxígeno (%)
+            </label>
+
+            <input
+              type="number"
+              min="0"
+              max="100"
+              class="form-control"
+              [(ngModel)]="signosVitales.saturacionOxigeno"
+            />
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="form-section">
+        <h3>Evaluación médica</h3>
+
+        <div class="form-grid">
+          <div class="full-column">
+            <label class="form-label">Síntomas *</label>
+
+            <textarea
+              rows="3"
+              class="form-control"
+              placeholder="Describa los síntomas presentados..."
+              [(ngModel)]="consulta.sintomas"
+            ></textarea>
+          </div>
+
+          <div class="full-column">
+            <label class="form-label">Diagnóstico *</label>
+
+            <textarea
+              rows="3"
+              class="form-control"
+              placeholder="Ingrese el diagnóstico médico..."
+              [(ngModel)]="consulta.diagnostico"
+            ></textarea>
+          </div>
+
+          <div class="full-column">
+            <label class="form-label">Tratamiento *</label>
+
+            <textarea
+              rows="3"
+              class="form-control"
+              placeholder="Ingrese el tratamiento indicado..."
+              [(ngModel)]="consulta.tratamiento"
+            ></textarea>
+          </div>
+
+          <div class="full-column">
+            <label class="form-label">Observaciones</label>
+
+            <textarea
+              rows="3"
+              class="form-control"
+              placeholder="Observaciones adicionales..."
+              [(ngModel)]="consulta.observaciones"
+            ></textarea>
+          </div>
+
+          <div>
+            <label class="form-label">
+              Fecha de próxima cita
+            </label>
+
+            <input
+              type="date"
+              class="form-control"
+              [(ngModel)]="consulta.proximaCita"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="router.navigate(['/citas'])"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="guardarAtencion()"
+        >
+          <i class="bi bi-floppy me-2"></i>
+
+          {{
+            consultaExistente
+              ? 'Actualizar atención'
+              : 'Guardar atención'
+          }}
+        </button>
+      </div>
+    </section>
+  }
+</div>

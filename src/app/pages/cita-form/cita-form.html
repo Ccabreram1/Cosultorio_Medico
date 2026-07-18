@@ -1,0 +1,160 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">
+        {{ esEdicion ? 'Editar cita' : 'Registrar cita' }}
+      </h1>
+
+      <p class="page-subtitle">
+        Complete la información para programar la atención médica.
+      </p>
+    </div>
+  </div>
+
+  <section class="content-card appointment-form">
+    @if (mensaje) {
+      <div
+        class="alert"
+        [class.alert-success]="mensaje.includes('correctamente')"
+        [class.alert-danger]="!mensaje.includes('correctamente')"
+      >
+        {{ mensaje }}
+      </div>
+    }
+
+    @if (pacientes.length === 0) {
+      <div class="alert alert-warning">
+        No existen pacientes activos. Registre o active un paciente antes de
+        crear una cita.
+      </div>
+    }
+
+    <div class="form-section">
+      <h3>Paciente</h3>
+
+      <div class="form-grid">
+        <div class="full-column">
+          <label class="form-label">Paciente *</label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="cita.pacienteId"
+          >
+            <option [ngValue]="0">
+              Seleccione un paciente...
+            </option>
+
+            @for (paciente of pacientes; track paciente.id) {
+              <option [ngValue]="paciente.id">
+                {{ paciente.nombres }} {{ paciente.apellidos }}
+                — {{ paciente.cedula }}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="form-section">
+      <h3>Información de la cita</h3>
+
+      <div class="form-grid">
+        <div>
+          <label class="form-label">Fecha *</label>
+
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="cita.fecha"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Hora *</label>
+
+          <input
+            type="time"
+            class="form-control"
+            [(ngModel)]="cita.hora"
+          />
+        </div>
+
+        <div>
+          <label class="form-label">Médico *</label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="cita.medico"
+          >
+            <option value="">Seleccione...</option>
+
+            @for (medico of medicos; track medico) {
+              <option [value]="medico">
+                {{ medico }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div>
+          <label class="form-label">Estado</label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="cita.estado"
+          >
+            <option value="Pendiente">Pendiente</option>
+            <option value="Confirmada">Confirmada</option>
+            <option value="Atendida">Atendida</option>
+            <option value="Cancelada">Cancelada</option>
+          </select>
+        </div>
+
+        <div class="full-column">
+          <label class="form-label">Motivo de consulta *</label>
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Ejemplo: control general"
+            [(ngModel)]="cita.motivo"
+          />
+        </div>
+
+        <div class="full-column">
+          <label class="form-label">Observaciones</label>
+
+          <textarea
+            rows="4"
+            class="form-control"
+            placeholder="Indicaciones u observaciones adicionales..."
+            [(ngModel)]="cita.observaciones"
+          ></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        (click)="router.navigate(['/citas'])"
+      >
+        Cancelar
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        [disabled]="pacientes.length === 0"
+        (click)="guardarCita()"
+      >
+        <i class="bi bi-floppy me-2"></i>
+
+        {{ esEdicion ? 'Actualizar cita' : 'Guardar cita' }}
+      </button>
+    </div>
+  </section>
+</div>

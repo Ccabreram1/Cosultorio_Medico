@@ -1,0 +1,115 @@
+<div class="page-container">
+  <div class="welcome">
+    <div>
+      <h1 class="page-title">Panel principal</h1>
+      <p class="page-subtitle">
+        Resumen general de las actividades del consultorio.
+      </p>
+    </div>
+
+    <a routerLink="/citas/nueva" class="btn btn-primary">
+      <i class="bi bi-plus-lg me-2"></i>
+      Nueva cita
+    </a>
+  </div>
+
+  <div class="stats-grid">
+    @for (item of estadisticas; track item.titulo) {
+      <article class="stat-card">
+        <div class="stat-icon" [class]="item.clase">
+          <i class="bi" [class]="item.icono"></i>
+        </div>
+
+        <div>
+          <span>{{ item.titulo }}</span>
+          <strong>{{ item.valor }}</strong>
+        </div>
+      </article>
+    }
+  </div>
+
+  <div class="dashboard-grid">
+    <section class="content-card">
+      <div class="section-header">
+        <div>
+          <h3>Próximas citas</h3>
+          <p>Citas programadas para el día de hoy.</p>
+        </div>
+
+        <a routerLink="/citas">Ver agenda</a>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Paciente</th>
+              <th>Motivo</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (cita of citas; track cita.hora) {
+              <tr>
+                <td>
+                  <strong>{{ cita.hora }}</strong>
+                </td>
+                <td>{{ cita.paciente }}</td>
+                <td>{{ cita.motivo }}</td>
+                <td>
+                  <span
+                    class="status-badge"
+                    [class.status-confirmada]="cita.estado === 'Confirmada'"
+                    [class.status-pendiente]="cita.estado === 'Pendiente'"
+                    [class.status-cancelada]="cita.estado === 'Cancelada'"
+                  >
+                    {{ cita.estado }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="content-card quick-actions">
+      <h3>Acciones rápidas</h3>
+      <p>Acceda directamente a las funciones frecuentes.</p>
+
+      <a routerLink="/pacientes/nuevo">
+        <i class="bi bi-person-plus-fill"></i>
+        <div>
+          <strong>Registrar paciente</strong>
+          <small>Agregar un nuevo paciente</small>
+        </div>
+      </a>
+
+      <a routerLink="/citas/nueva">
+        <i class="bi bi-calendar-plus-fill"></i>
+        <div>
+          <strong>Agendar una cita</strong>
+          <small>Registrar una nueva cita</small>
+        </div>
+      </a>
+
+      <a routerLink="/atencion-medica/1">
+        <i class="bi bi-clipboard2-pulse-fill"></i>
+        <div>
+          <strong>Registrar consulta</strong>
+          <small>Crear una atención médica</small>
+        </div>
+      </a>
+
+      <a routerLink="/inventario">
+        <i class="bi bi-capsule-pill"></i>
+        <div>
+          <strong>Revisar inventario</strong>
+          <small>Consultar medicamentos</small>
+        </div>
+      </a>
+    </aside>
+  </div>
+</div>

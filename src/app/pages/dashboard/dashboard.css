@@ -1,0 +1,148 @@
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.stat-icon {
+  min-width: 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.stat-icon.blue {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.stat-icon.purple {
+  color: #6d28d9;
+  background: #ede9fe;
+}
+
+.stat-icon.green {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.stat-icon.orange {
+  color: #c2410c;
+  background: #ffedd5;
+}
+
+.stat-card span {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 27px;
+  color: #111827;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(270px, 0.8fr);
+  gap: 22px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+.section-header h3,
+.quick-actions h3 {
+  color: #123b6d;
+  font-size: 19px;
+  margin: 0;
+}
+
+.section-header p,
+.quick-actions > p {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+
+.section-header a {
+  color: #123b6d;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.quick-actions a {
+  display: flex;
+  gap: 12px;
+  padding: 13px;
+  margin-top: 11px;
+  border: 1px solid #e5e7eb;
+  border-radius: 11px;
+  text-decoration: none;
+  color: #1f2937;
+}
+
+.quick-actions a:hover {
+  background: #eef4fb;
+  border-color: #c6d9ee;
+}
+
+.quick-actions i {
+  color: #123b6d;
+  font-size: 20px;
+}
+
+.quick-actions a div {
+  display: flex;
+  flex-direction: column;
+}
+
+.quick-actions small {
+  color: #6b7280;
+}
+
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .welcome {
+    flex-direction: column;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
